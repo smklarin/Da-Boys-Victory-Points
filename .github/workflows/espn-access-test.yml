@@ -1,5 +1,5 @@
 name: ESPN Data Pipeline
-# Manual Week 11 refresh requested November 24, 2026; Tuesday schedule retained.
+# Manual Week 12 refresh requested December 1, 2026; Tuesday schedule retained.
 
 on:
   push:

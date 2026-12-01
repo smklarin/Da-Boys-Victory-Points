@@ -1,0 +1,78 @@
+{
+  "leagueId": 1289630,
+  "season": 2026,
+  "week": 12,
+  "finalized": true,
+  "matchups": [
+    {
+      "week": 12,
+      "winner": "HOME",
+      "home": {
+        "teamId": 10,
+        "teamName": "Moana Money, Moana Problems",
+        "points": 174.16
+      },
+      "away": {
+        "teamId": 9,
+        "teamName": "Beauty and the Claude",
+        "points": 169.64
+      }
+    },
+    {
+      "week": 12,
+      "winner": "HOME",
+      "home": {
+        "teamId": 1,
+        "teamName": "The Magic Carpet Eaters",
+        "points": 158.94
+      },
+      "away": {
+        "teamId": 11,
+        "teamName": "Titoana",
+        "points": 122.1
+      }
+    },
+    {
+      "week": 12,
+      "winner": "AWAY",
+      "home": {
+        "teamId": 6,
+        "teamName": "Amon-Ra-Punzel",
+        "points": 138.08
+      },
+      "away": {
+        "teamId": 8,
+        "teamName": "Bo-laf's Warm Hugs",
+        "points": 150.54
+      }
+    },
+    {
+      "week": 12,
+      "winner": "AWAY",
+      "home": {
+        "teamId": 2,
+        "teamName": "Tommy Too Tangled",
+        "points": 116.02
+      },
+      "away": {
+        "teamId": 3,
+        "teamName": "The Little Mer-Maye",
+        "points": 186.96
+      }
+    },
+    {
+      "week": 12,
+      "winner": "HOME",
+      "home": {
+        "teamId": 4,
+        "teamName": "Burrow and the Beast",
+        "points": 183.86
+      },
+      "away": {
+        "teamId": 5,
+        "teamName": "Snow White And The CD Lambs",
+        "points": 132.36
+      }
+    }
+  ]
+}

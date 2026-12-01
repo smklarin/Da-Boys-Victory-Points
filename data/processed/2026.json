@@ -16,11 +16,11 @@
     "weeklyMinimumVP": 0
   },
   "sync": {
-    "syncedAt": "2026-11-24T23:18:04.412756Z",
-    "espnCurrentMatchupPeriod": 12,
-    "espnLatestScoringPeriod": 12,
-    "finalizedThroughWeek": 11,
-    "nextUnfinalizedWeek": 12
+    "syncedAt": "2026-12-01T15:17:31.918579Z",
+    "espnCurrentMatchupPeriod": 13,
+    "espnLatestScoringPeriod": 13,
+    "finalizedThroughWeek": 12,
+    "nextUnfinalizedWeek": 13
   },
   "standingsNote": "VP rank uses Victory Points only. Points For is used only as a deterministic display order when VP totals are tied; no official standings tiebreaker has been encoded yet.",
   "standings": [
@@ -31,19 +31,19 @@
       "logo": "./assets/team-logos/team-4.jpg",
       "vpRank": 1,
       "vpRankChange": 0,
-      "totalVP": 32,
-      "record": "8-3",
-      "wins": 8,
+      "totalVP": 36,
+      "record": "9-3",
+      "wins": 9,
       "losses": 3,
-      "pointsFor": 1868.94,
-      "pointsAgainst": 1610.9,
+      "pointsFor": 2052.8,
+      "pointsAgainst": 1743.26,
       "pointsForRank": 1,
-      "matchupVP": 16,
-      "scoringVP": 16,
-      "fourVPWeeks": 7,
+      "matchupVP": 18,
+      "scoringVP": 18,
+      "fourVPWeeks": 8,
       "zeroVPWeeks": 2,
-      "averageScoringRank": 3.73,
-      "averageWeeklyVP": 2.91,
+      "averageScoringRank": 3.58,
+      "averageWeeklyVP": 3.0,
       "weeklyVP": [
         4,
         3,
@@ -52,6 +52,7 @@
         4,
         0,
         1,
+        4,
         4,
         4,
         4,
@@ -68,7 +69,8 @@
         205.32,
         190.44,
         239.48,
-        145.96
+        145.96,
+        183.86
       ],
       "rankHistory": [
         {
@@ -125,6 +127,11 @@
           "week": 11,
           "vp": 32,
           "vpRank": 1
+        },
+        {
+          "week": 12,
+          "vp": 36,
+          "vpRank": 1
         }
       ]
     },
@@ -136,18 +143,18 @@
       "vpRank": 2,
       "vpRankChange": 0,
       "totalVP": 30,
-      "record": "8-3",
+      "record": "8-4",
       "wins": 8,
-      "losses": 3,
-      "pointsFor": 1723.6,
-      "pointsAgainst": 1469.76,
-      "pointsForRank": 3,
+      "losses": 4,
+      "pointsFor": 1845.7,
+      "pointsAgainst": 1628.7,
+      "pointsForRank": 4,
       "matchupVP": 16,
       "scoringVP": 14,
       "fourVPWeeks": 7,
-      "zeroVPWeeks": 3,
-      "averageScoringRank": 4.27,
-      "averageWeeklyVP": 2.73,
+      "zeroVPWeeks": 4,
+      "averageScoringRank": 4.67,
+      "averageWeeklyVP": 2.5,
       "weeklyVP": [
         4,
         4,
@@ -159,7 +166,8 @@
         0,
         0,
         4,
-        4
+        4,
+        0
       ],
       "weeklyScores": [
         219.76,
@@ -172,7 +180,8 @@
         81.76,
         130.86,
         171.82,
-        174.1
+        174.1,
+        122.1
       ],
       "rankHistory": [
         {
@@ -229,6 +238,11 @@
           "week": 11,
           "vp": 30,
           "vpRank": 2
+        },
+        {
+          "week": 12,
+          "vp": 30,
+          "vpRank": 2
         }
       ]
     },
@@ -239,19 +253,19 @@
       "logo": "./assets/team-logos/team-9.jpg",
       "vpRank": 3,
       "vpRankChange": 0,
-      "totalVP": 24,
-      "record": "6-5",
+      "totalVP": 25,
+      "record": "6-6",
       "wins": 6,
-      "losses": 5,
-      "pointsFor": 1752.78,
-      "pointsAgainst": 1634.46,
+      "losses": 6,
+      "pointsFor": 1922.42,
+      "pointsAgainst": 1808.62,
       "pointsForRank": 2,
       "matchupVP": 12,
-      "scoringVP": 12,
+      "scoringVP": 13,
       "fourVPWeeks": 5,
       "zeroVPWeeks": 4,
-      "averageScoringRank": 5.0,
-      "averageWeeklyVP": 2.18,
+      "averageScoringRank": 4.92,
+      "averageWeeklyVP": 2.08,
       "weeklyVP": [
         4,
         4,
@@ -263,7 +277,8 @@
         4,
         0,
         4,
-        0
+        0,
+        1
       ],
       "weeklyScores": [
         201.22,
@@ -276,7 +291,8 @@
         188.34,
         121.42,
         182.9,
-        117.52
+        117.52,
+        169.64
       ],
       "rankHistory": [
         {
@@ -333,6 +349,122 @@
           "week": 11,
           "vp": 24,
           "vpRank": 3
+        },
+        {
+          "week": 12,
+          "vp": 25,
+          "vpRank": 3
+        }
+      ]
+    },
+    {
+      "teamId": 1,
+      "teamName": "The Magic Carpet Eaters",
+      "abbrev": "TMCM",
+      "logo": "./assets/team-logos/team-1.jpg",
+      "vpRank": 3,
+      "vpRankChange": 2,
+      "totalVP": 25,
+      "record": "6-6",
+      "wins": 6,
+      "losses": 6,
+      "pointsFor": 1852.74,
+      "pointsAgainst": 2002.6,
+      "pointsForRank": 3,
+      "matchupVP": 12,
+      "scoringVP": 13,
+      "fourVPWeeks": 3,
+      "zeroVPWeeks": 2,
+      "averageScoringRank": 4.83,
+      "averageWeeklyVP": 2.08,
+      "weeklyVP": [
+        0,
+        2,
+        0,
+        3,
+        1,
+        1,
+        4,
+        2,
+        4,
+        1,
+        4,
+        3
+      ],
+      "weeklyScores": [
+        139.5,
+        141.5,
+        134.38,
+        163.34,
+        171.42,
+        132.62,
+        151.74,
+        165.76,
+        176.52,
+        156.72,
+        160.3,
+        158.94
+      ],
+      "rankHistory": [
+        {
+          "week": 1,
+          "vp": 0,
+          "vpRank": 8
+        },
+        {
+          "week": 2,
+          "vp": 2,
+          "vpRank": 6
+        },
+        {
+          "week": 3,
+          "vp": 2,
+          "vpRank": 7
+        },
+        {
+          "week": 4,
+          "vp": 5,
+          "vpRank": 7
+        },
+        {
+          "week": 5,
+          "vp": 6,
+          "vpRank": 7
+        },
+        {
+          "week": 6,
+          "vp": 7,
+          "vpRank": 7
+        },
+        {
+          "week": 7,
+          "vp": 11,
+          "vpRank": 7
+        },
+        {
+          "week": 8,
+          "vp": 13,
+          "vpRank": 7
+        },
+        {
+          "week": 9,
+          "vp": 17,
+          "vpRank": 7
+        },
+        {
+          "week": 10,
+          "vp": 18,
+          "vpRank": 6
+        },
+        {
+          "week": 11,
+          "vp": 22,
+          "vpRank": 5
+        },
+        {
+          "week": 12,
+          "vp": 25,
+          "vpRank": 3
         }
       ]
     },
@@ -341,21 +473,21 @@
       "teamName": "Snow White And The CD Lambs",
       "abbrev": "JRO",
       "logo": "./assets/team-logos/team-5.jpg",
-      "vpRank": 4,
-      "vpRankChange": 0,
+      "vpRank": 5,
+      "vpRankChange": -1,
       "totalVP": 23,
-      "record": "6-5",
+      "record": "6-6",
       "wins": 6,
-      "losses": 5,
-      "pointsFor": 1685.06,
-      "pointsAgainst": 1721.44,
+      "losses": 6,
+      "pointsFor": 1817.42,
+      "pointsAgainst": 1905.3,
       "pointsForRank": 5,
       "matchupVP": 12,
       "scoringVP": 11,
       "fourVPWeeks": 3,
-      "zeroVPWeeks": 2,
-      "averageScoringRank": 4.64,
-      "averageWeeklyVP": 2.09,
+      "zeroVPWeeks": 3,
+      "averageScoringRank": 4.92,
+      "averageWeeklyVP": 1.92,
       "weeklyVP": [
         1,
         4,
@@ -367,7 +499,8 @@
         0,
         3,
         1,
-        2
+        2,
+        0
       ],
       "weeklyScores": [
         167.14,
@@ -380,7 +513,8 @@
         86.66,
         163.54,
         161.38,
-        134.16
+        134.16,
+        132.36
       ],
       "rankHistory": [
         {
@@ -437,109 +571,10 @@
           "week": 11,
           "vp": 23,
           "vpRank": 4
-        }
-      ]
-    },
-    {
-      "teamId": 1,
-      "teamName": "The Magic Carpet Eaters",
-      "abbrev": "TMCM",
-      "logo": "./assets/team-logos/team-1.jpg",
-      "vpRank": 5,
-      "vpRankChange": 1,
-      "totalVP": 22,
-      "record": "5-6",
-      "wins": 5,
-      "losses": 6,
-      "pointsFor": 1693.8,
-      "pointsAgainst": 1880.5,
-      "pointsForRank": 4,
-      "matchupVP": 10,
-      "scoringVP": 12,
-      "fourVPWeeks": 3,
-      "zeroVPWeeks": 2,
-      "averageScoringRank": 4.82,
-      "averageWeeklyVP": 2.0,
-      "weeklyVP": [
-        0,
-        2,
-        0,
-        3,
-        1,
-        1,
-        4,
-        2,
-        4,
-        1,
-        4
-      ],
-      "weeklyScores": [
-        139.5,
-        141.5,
-        134.38,
-        163.34,
-        171.42,
-        132.62,
-        151.74,
-        165.76,
-        176.52,
-        156.72,
-        160.3
-      ],
-      "rankHistory": [
-        {
-          "week": 1,
-          "vp": 0,
-          "vpRank": 8
         },
         {
-          "week": 2,
-          "vp": 2,
-          "vpRank": 6
-        },
-        {
-          "week": 3,
-          "vp": 2,
-          "vpRank": 7
-        },
-        {
-          "week": 4,
-          "vp": 5,
-          "vpRank": 7
-        },
-        {
-          "week": 5,
-          "vp": 6,
-          "vpRank": 7
-        },
-        {
-          "week": 6,
-          "vp": 7,
-          "vpRank": 7
-        },
-        {
-          "week": 7,
-          "vp": 11,
-          "vpRank": 7
-        },
-        {
-          "week": 8,
-          "vp": 13,
-          "vpRank": 7
-        },
-        {
-          "week": 9,
-          "vp": 17,
-          "vpRank": 7
-        },
-        {
-          "week": 10,
-          "vp": 18,
-          "vpRank": 6
-        },
-        {
-          "week": 11,
-          "vp": 22,
+          "week": 12,
+          "vp": 23,
           "vpRank": 5
         }
       ]
@@ -549,21 +584,21 @@
       "teamName": "Tommy Too Tangled",
       "abbrev": "TTT",
       "logo": "./assets/team-logos/team-2.jpg",
-      "vpRank": 5,
+      "vpRank": 6,
       "vpRankChange": -1,
       "totalVP": 22,
-      "record": "5-6",
+      "record": "5-7",
       "wins": 5,
-      "losses": 6,
-      "pointsFor": 1654.92,
-      "pointsAgainst": 1604.64,
-      "pointsForRank": 6,
+      "losses": 7,
+      "pointsFor": 1770.94,
+      "pointsAgainst": 1791.6,
+      "pointsForRank": 7,
       "matchupVP": 10,
       "scoringVP": 12,
       "fourVPWeeks": 4,
-      "zeroVPWeeks": 2,
-      "averageScoringRank": 5.09,
-      "averageWeeklyVP": 2.0,
+      "zeroVPWeeks": 3,
+      "averageScoringRank": 5.5,
+      "averageWeeklyVP": 1.83,
       "weeklyVP": [
         1,
         1,
@@ -575,7 +610,8 @@
         1,
         4,
         2,
-        1
+        1,
+        0
       ],
       "weeklyScores": [
         146.06,
@@ -588,7 +624,8 @@
         140.16,
         171.38,
         122.34,
-        138.18
+        138.18,
+        116.02
       ],
       "rankHistory": [
         {
@@ -645,110 +682,11 @@
           "week": 11,
           "vp": 22,
           "vpRank": 5
-        }
-      ]
-    },
-    {
-      "teamId": 6,
-      "teamName": "Amon-Ra-Punzel",
-      "abbrev": "REGS",
-      "logo": "./assets/team-logos/team-6.svg",
-      "vpRank": 7,
-      "vpRankChange": -1,
-      "totalVP": 18,
-      "record": "6-5",
-      "wins": 6,
-      "losses": 5,
-      "pointsFor": 1516.46,
-      "pointsAgainst": 1477.04,
-      "pointsForRank": 8,
-      "matchupVP": 12,
-      "scoringVP": 6,
-      "fourVPWeeks": 0,
-      "zeroVPWeeks": 3,
-      "averageScoringRank": 6.91,
-      "averageWeeklyVP": 1.64,
-      "weeklyVP": [
-        3,
-        1,
-        3,
-        3,
-        2,
-        3,
-        0,
-        2,
-        1,
-        0,
-        0
-      ],
-      "weeklyScores": [
-        150.08,
-        156.04,
-        155.36,
-        166.68,
-        136.44,
-        128.8,
-        115.8,
-        111.34,
-        159.32,
-        116.42,
-        120.18
-      ],
-      "rankHistory": [
-        {
-          "week": 1,
-          "vp": 3,
-          "vpRank": 4
         },
         {
-          "week": 2,
-          "vp": 4,
-          "vpRank": 5
-        },
-        {
-          "week": 3,
-          "vp": 7,
-          "vpRank": 4
-        },
-        {
-          "week": 4,
-          "vp": 10,
-          "vpRank": 4
-        },
-        {
-          "week": 5,
-          "vp": 12,
-          "vpRank": 4
-        },
-        {
-          "week": 6,
-          "vp": 15,
-          "vpRank": 4
-        },
-        {
-          "week": 7,
-          "vp": 15,
-          "vpRank": 5
-        },
-        {
-          "week": 8,
-          "vp": 17,
-          "vpRank": 4
-        },
-        {
-          "week": 9,
-          "vp": 18,
+          "week": 12,
+          "vp": 22,
           "vpRank": 6
-        },
-        {
-          "week": 10,
-          "vp": 18,
-          "vpRank": 6
-        },
-        {
-          "week": 11,
-          "vp": 18,
-          "vpRank": 7
         }
       ]
     },
@@ -757,21 +695,21 @@
       "teamName": "The Little Mer-Maye",
       "abbrev": "RonB",
       "logo": "./assets/team-logos/team-3.jpg",
-      "vpRank": 8,
-      "vpRankChange": 0,
-      "totalVP": 14,
-      "record": "3-8",
-      "wins": 3,
+      "vpRank": 7,
+      "vpRankChange": 1,
+      "totalVP": 18,
+      "record": "4-8",
+      "wins": 4,
       "losses": 8,
-      "pointsFor": 1608.88,
-      "pointsAgainst": 1771.86,
-      "pointsForRank": 7,
-      "matchupVP": 6,
-      "scoringVP": 8,
-      "fourVPWeeks": 2,
+      "pointsFor": 1795.84,
+      "pointsAgainst": 1887.88,
+      "pointsForRank": 6,
+      "matchupVP": 8,
+      "scoringVP": 10,
+      "fourVPWeeks": 3,
       "zeroVPWeeks": 5,
-      "averageScoringRank": 5.55,
-      "averageWeeklyVP": 1.27,
+      "averageScoringRank": 5.17,
+      "averageWeeklyVP": 1.5,
       "weeklyVP": [
         0,
         0,
@@ -783,7 +721,8 @@
         0,
         3,
         1,
-        1
+        1,
+        4
       ],
       "weeklyScores": [
         125.62,
@@ -796,7 +735,8 @@
         123.36,
         144.46,
         163.44,
-        138.82
+        138.82,
+        186.96
       ],
       "rankHistory": [
         {
@@ -853,6 +793,122 @@
           "week": 11,
           "vp": 14,
           "vpRank": 8
+        },
+        {
+          "week": 12,
+          "vp": 18,
+          "vpRank": 7
+        }
+      ]
+    },
+    {
+      "teamId": 6,
+      "teamName": "Amon-Ra-Punzel",
+      "abbrev": "REGS",
+      "logo": "./assets/team-logos/team-6.svg",
+      "vpRank": 7,
+      "vpRankChange": 0,
+      "totalVP": 18,
+      "record": "6-6",
+      "wins": 6,
+      "losses": 6,
+      "pointsFor": 1654.54,
+      "pointsAgainst": 1627.58,
+      "pointsForRank": 8,
+      "matchupVP": 12,
+      "scoringVP": 6,
+      "fourVPWeeks": 0,
+      "zeroVPWeeks": 4,
+      "averageScoringRank": 6.92,
+      "averageWeeklyVP": 1.5,
+      "weeklyVP": [
+        3,
+        1,
+        3,
+        3,
+        2,
+        3,
+        0,
+        2,
+        1,
+        0,
+        0,
+        0
+      ],
+      "weeklyScores": [
+        150.08,
+        156.04,
+        155.36,
+        166.68,
+        136.44,
+        128.8,
+        115.8,
+        111.34,
+        159.32,
+        116.42,
+        120.18,
+        138.08
+      ],
+      "rankHistory": [
+        {
+          "week": 1,
+          "vp": 3,
+          "vpRank": 4
+        },
+        {
+          "week": 2,
+          "vp": 4,
+          "vpRank": 5
+        },
+        {
+          "week": 3,
+          "vp": 7,
+          "vpRank": 4
+        },
+        {
+          "week": 4,
+          "vp": 10,
+          "vpRank": 4
+        },
+        {
+          "week": 5,
+          "vp": 12,
+          "vpRank": 4
+        },
+        {
+          "week": 6,
+          "vp": 15,
+          "vpRank": 4
+        },
+        {
+          "week": 7,
+          "vp": 15,
+          "vpRank": 5
+        },
+        {
+          "week": 8,
+          "vp": 17,
+          "vpRank": 4
+        },
+        {
+          "week": 9,
+          "vp": 18,
+          "vpRank": 6
+        },
+        {
+          "week": 10,
+          "vp": 18,
+          "vpRank": 6
+        },
+        {
+          "week": 11,
+          "vp": 18,
+          "vpRank": 7
+        },
+        {
+          "week": 12,
+          "vp": 18,
+          "vpRank": 7
         }
       ]
     },
@@ -862,20 +918,20 @@
       "abbrev": "JKol",
       "logo": "./assets/team-logos/team-10.jpg",
       "vpRank": 9,
-      "vpRankChange": -1,
-      "totalVP": 13,
-      "record": "5-6",
-      "wins": 5,
+      "vpRankChange": 0,
+      "totalVP": 17,
+      "record": "6-6",
+      "wins": 6,
       "losses": 6,
-      "pointsFor": 1429.72,
-      "pointsAgainst": 1496.88,
+      "pointsFor": 1603.88,
+      "pointsAgainst": 1666.52,
       "pointsForRank": 9,
-      "matchupVP": 10,
-      "scoringVP": 3,
-      "fourVPWeeks": 0,
+      "matchupVP": 12,
+      "scoringVP": 5,
+      "fourVPWeeks": 1,
       "zeroVPWeeks": 6,
-      "averageScoringRank": 7.64,
-      "averageWeeklyVP": 1.18,
+      "averageScoringRank": 7.25,
+      "averageWeeklyVP": 1.42,
       "weeklyVP": [
         2,
         0,
@@ -887,7 +943,8 @@
         3,
         0,
         2,
-        0
+        0,
+        4
       ],
       "weeklyScores": [
         128.88,
@@ -900,7 +957,8 @@
         148.52,
         119.38,
         131.0,
-        128.2
+        128.2,
+        174.16
       ],
       "rankHistory": [
         {
@@ -957,6 +1015,11 @@
           "week": 11,
           "vp": 13,
           "vpRank": 9
+        },
+        {
+          "week": 12,
+          "vp": 17,
+          "vpRank": 9
         }
       ]
     },
@@ -967,19 +1030,19 @@
       "logo": "./assets/team-logos/team-8.jpg",
       "vpRank": 10,
       "vpRankChange": 0,
-      "totalVP": 11,
-      "record": "3-8",
-      "wins": 3,
+      "totalVP": 14,
+      "record": "4-8",
+      "wins": 4,
       "losses": 8,
-      "pointsFor": 1396.96,
-      "pointsAgainst": 1663.64,
+      "pointsFor": 1547.5,
+      "pointsAgainst": 1801.72,
       "pointsForRank": 10,
-      "matchupVP": 6,
-      "scoringVP": 5,
+      "matchupVP": 8,
+      "scoringVP": 6,
       "fourVPWeeks": 1,
       "zeroVPWeeks": 7,
-      "averageScoringRank": 7.36,
-      "averageWeeklyVP": 1.0,
+      "averageScoringRank": 7.25,
+      "averageWeeklyVP": 1.17,
       "weeklyVP": [
         0,
         0,
@@ -991,6 +1054,7 @@
         3,
         0,
         0,
+        3,
         3
       ],
       "weeklyScores": [
@@ -1004,7 +1068,8 @@
         146.12,
         124.86,
         108.9,
-        140.44
+        140.44,
+        150.54
       ],
       "rankHistory": [
         {
@@ -1060,6 +1125,11 @@
         {
           "week": 11,
           "vp": 11,
+          "vpRank": 10
+        },
+        {
+          "week": 12,
+          "vp": 14,
           "vpRank": 10
         }
       ]
@@ -3065,6 +3135,188 @@
           "weeklyVP": 0,
           "cumulativeVP": 24,
           "cumulativeVPRank": 3
+        }
+      ]
+    },
+    {
+      "leagueId": 1289630,
+      "season": 2026,
+      "week": 12,
+      "top3Cutoff": 174.16,
+      "top6Cutoff": 150.54,
+      "matchupVPTotal": 10,
+      "scoringVPTotal": 9,
+      "leagueVPTotal": 19,
+      "teams": [
+        {
+          "teamId": 3,
+          "teamName": "The Little Mer-Maye",
+          "abbrev": "RonB",
+          "logo": "./assets/team-logos/team-3.jpg",
+          "points": 186.96,
+          "opponentId": 2,
+          "opponentName": "Tommy Too Tangled",
+          "opponentPoints": 116.02,
+          "result": "W",
+          "matchupVP": 2,
+          "scoringRank": 1,
+          "scoringVP": 2,
+          "weeklyVP": 4,
+          "cumulativeVP": 18,
+          "cumulativeVPRank": 7
+        },
+        {
+          "teamId": 4,
+          "teamName": "Burrow and the Beast",
+          "abbrev": "BtB",
+          "logo": "./assets/team-logos/team-4.jpg",
+          "points": 183.86,
+          "opponentId": 5,
+          "opponentName": "Snow White And The CD Lambs",
+          "opponentPoints": 132.36,
+          "result": "W",
+          "matchupVP": 2,
+          "scoringRank": 2,
+          "scoringVP": 2,
+          "weeklyVP": 4,
+          "cumulativeVP": 36,
+          "cumulativeVPRank": 1
+        },
+        {
+          "teamId": 10,
+          "teamName": "Moana Money, Moana Problems",
+          "abbrev": "JKol",
+          "logo": "./assets/team-logos/team-10.jpg",
+          "points": 174.16,
+          "opponentId": 9,
+          "opponentName": "Beauty and the Claude",
+          "opponentPoints": 169.64,
+          "result": "W",
+          "matchupVP": 2,
+          "scoringRank": 3,
+          "scoringVP": 2,
+          "weeklyVP": 4,
+          "cumulativeVP": 17,
+          "cumulativeVPRank": 9
+        },
+        {
+          "teamId": 9,
+          "teamName": "Beauty and the Claude",
+          "abbrev": "BUNB",
+          "logo": "./assets/team-logos/team-9.jpg",
+          "points": 169.64,
+          "opponentId": 10,
+          "opponentName": "Moana Money, Moana Problems",
+          "opponentPoints": 174.16,
+          "result": "L",
+          "matchupVP": 0,
+          "scoringRank": 4,
+          "scoringVP": 1,
+          "weeklyVP": 1,
+          "cumulativeVP": 25,
+          "cumulativeVPRank": 3
+        },
+        {
+          "teamId": 1,
+          "teamName": "The Magic Carpet Eaters",
+          "abbrev": "TMCM",
+          "logo": "./assets/team-logos/team-1.jpg",
+          "points": 158.94,
+          "opponentId": 11,
+          "opponentName": "Titoana",
+          "opponentPoints": 122.1,
+          "result": "W",
+          "matchupVP": 2,
+          "scoringRank": 5,
+          "scoringVP": 1,
+          "weeklyVP": 3,
+          "cumulativeVP": 25,
+          "cumulativeVPRank": 3
+        },
+        {
+          "teamId": 8,
+          "teamName": "Bo-laf's Warm Hugs",
+          "abbrev": "NIX",
+          "logo": "./assets/team-logos/team-8.jpg",
+          "points": 150.54,
+          "opponentId": 6,
+          "opponentName": "Amon-Ra-Punzel",
+          "opponentPoints": 138.08,
+          "result": "W",
+          "matchupVP": 2,
+          "scoringRank": 6,
+          "scoringVP": 1,
+          "weeklyVP": 3,
+          "cumulativeVP": 14,
+          "cumulativeVPRank": 10
+        },
+        {
+          "teamId": 6,
+          "teamName": "Amon-Ra-Punzel",
+          "abbrev": "REGS",
+          "logo": "./assets/team-logos/team-6.svg",
+          "points": 138.08,
+          "opponentId": 8,
+          "opponentName": "Bo-laf's Warm Hugs",
+          "opponentPoints": 150.54,
+          "result": "L",
+          "matchupVP": 0,
+          "scoringRank": 7,
+          "scoringVP": 0,
+          "weeklyVP": 0,
+          "cumulativeVP": 18,
+          "cumulativeVPRank": 7
+        },
+        {
+          "teamId": 5,
+          "teamName": "Snow White And The CD Lambs",
+          "abbrev": "JRO",
+          "logo": "./assets/team-logos/team-5.jpg",
+          "points": 132.36,
+          "opponentId": 4,
+          "opponentName": "Burrow and the Beast",
+          "opponentPoints": 183.86,
+          "result": "L",
+          "matchupVP": 0,
+          "scoringRank": 8,
+          "scoringVP": 0,
+          "weeklyVP": 0,
+          "cumulativeVP": 23,
+          "cumulativeVPRank": 5
+        },
+        {
+          "teamId": 11,
+          "teamName": "Titoana",
+          "abbrev": "Tito",
+          "logo": "./assets/team-logos/team-11.jpg",
+          "points": 122.1,
+          "opponentId": 1,
+          "opponentName": "The Magic Carpet Eaters",
+          "opponentPoints": 158.94,
+          "result": "L",
+          "matchupVP": 0,
+          "scoringRank": 9,
+          "scoringVP": 0,
+          "weeklyVP": 0,
+          "cumulativeVP": 30,
+          "cumulativeVPRank": 2
+        },
+        {
+          "teamId": 2,
+          "teamName": "Tommy Too Tangled",
+          "abbrev": "TTT",
+          "logo": "./assets/team-logos/team-2.jpg",
+          "points": 116.02,
+          "opponentId": 3,
+          "opponentName": "The Little Mer-Maye",
+          "opponentPoints": 186.96,
+          "result": "L",
+          "matchupVP": 0,
+          "scoringRank": 10,
+          "scoringVP": 0,
+          "weeklyVP": 0,
+          "cumulativeVP": 22,
+          "cumulativeVPRank": 6
         }
       ]
     }

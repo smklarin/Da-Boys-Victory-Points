@@ -1,9 +1,29 @@
 
 (function(){
 const root=document.getElementById('playoffs'), regular=document.getElementById('regular'), nav=document.getElementById('regularNav');
-function tab(p){regular.hidden=p;nav.hidden=p;root.hidden=!p;document.querySelectorAll('[data-season-tab]').forEach(b=>{b.setAttribute('aria-selected',String(b.dataset.seasonTab===(p?'playoffs':'regular')));b.classList.toggle('active',b.dataset.seasonTab===(p?'playoffs':'regular'));});if(!p)requestAnimationFrame(()=>{if(typeof matchupChart!=='undefined')matchupChart?.resize();if(typeof trendChart!=='undefined')trendChart?.resize();});}
+function tab(p){regular.hidden=p;nav.hidden=p;root.hidden=!p;document.querySelectorAll('[data-season-tab]').forEach(b=>{b.setAttribute('aria-selected',String(b.dataset.seasonTab===(p?'playoffs':'regular')));b.classList.toggle('active',b.dataset.seasonTab===(p?'playoffs':'regular'));});if(p)requestAnimationFrame(drawPaths);if(!p)requestAnimationFrame(()=>{if(typeof matchupChart!=='undefined')matchupChart?.resize();if(typeof trendChart!=='undefined')trendChart?.resize();});}
 document.querySelectorAll('[data-season-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.seasonTab==='playoffs'));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function drawPaths(){
+if(root.hidden||!root.classList.contains('po-bracket'))return;
+for(const grid of root.querySelectorAll('.po-grid')){
+if(!grid._routes)continue;
+grid.querySelector('.po-paths')?.remove();
+const cards=[...grid.querySelectorAll('.po-match')], box=grid.getBoundingClientRect();
+if(!box.width)continue;
+const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','po-paths');svg.setAttribute('viewBox','0 0 '+box.width+' '+box.height);svg.setAttribute('aria-hidden','true');
+for(const [from,to,kind] of grid._routes){
+const a=cards[from].getBoundingClientRect(),b=cards[to].getBoundingClientRect();
+const x=a.right-box.left,y=a.top+a.height/2-box.top,X=b.left-box.left,Y=b.top+b.height/2-box.top;
+const path=document.createElementNS(svg.namespaceURI,'path');
+let route;
+if(grid.classList.contains('po-toilet')&&from===1&&to===3){const bottom=box.height-12;route='M '+x+' '+(y+14)+' H '+(x+18)+' V '+bottom+' H '+(X-18)+' V '+(Y+14)+' H '+X;}
+else {const mid=x+(X-x)*(kind==='loss'?0.65:0.35);route='M '+x+' '+y+' H '+mid+' V '+Y+' H '+X;}
+path.setAttribute('d',route);path.setAttribute('class','po-route '+kind);svg.append(path);
+}
+grid.prepend(svg);
+}
+}
 function render(d){
 if(d.sync.finalizedThroughWeek!==14){root.textContent='Playoff seeds will appear once Week 14 is finalized.';return;}
 const seeds=[null,...[...d.standings].sort((a,b)=>b.totalVP-a.totalVP||b.pointsFor-a.pointsFor)];
@@ -24,9 +44,14 @@ const col=(w,html)=>'<div class="po-round"><h3>Week '+w+'</h3>'+html+'</div>';
 root.innerHTML='<div class="section-heading"><div><p class="eyebrow">POSTSEASON · 2026</p><h2>Playoffs</h2><p class="section-subtitle">Seeds locked by regular-season VP, then PF. Scores update on ESPN sync; advancement waits for completed weeks.</p></div></div>'+
 '<div class="po-view-toggle" role="group" aria-label="Playoff layout"><button type="button" data-po-view="bracket" aria-pressed="true">Bracket</button><button type="button" data-po-view="cards" aria-pressed="false">Stacked cards</button></div><h2>🏆 Championship bracket</h2><div class="po-scroll"><div class="po-grid po-champ">'+col(15,a.html+b.html+note(1,'Bye')+note(2,'Bye'))+col(16,c.html+e.html)+col(17,f.html+note(f.win,'Champion'))+'</div></div>'+
 '<h2>🚽 Toilet Bowl bracket</h2><div class="po-scroll"><div class="po-grid po-toilet">'+col(15,g.html+h.html+note(g.win,'Safe'))+col(16,i.html+note(i.win,'Safe')+note(h.lose,'Bye · advances to Toilet Bowl'))+col(17,j.html+note(j.win,'Safe')+note(j.lose,'Toilet Bowl loser'))+'</div></div>'+
-'<p class="section-subtitle">Green = matchup winner; red = matchup loser. Championship losers are eliminated. Toilet Bowl advancement follows the custom league rules, not ESPN bracket pairings. Exact ties remain pending.</p>';
+'<p class="section-subtitle">Green lines = winner advances; red lines = loser advances; dashed gray = pending reseeding. Green/red team text = matchup result. Championship losers are eliminated. Toilet Bowl advancement follows the custom league rules, not ESPN bracket pairings. Exact ties remain pending.</p>';
 root.classList.add('po-bracket');
-root.querySelectorAll('[data-po-view]').forEach(btn=>btn.onclick=()=>{root.classList.toggle('po-bracket',btn.dataset.poView==='bracket');root.querySelectorAll('[data-po-view]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));});
+const champ=root.querySelector('.po-champ'), toilet=root.querySelector('.po-toilet');
+champ._routes=both?[[0,a.win===Math.max(a.win,b.win)?2:3,'win'],[1,b.win===Math.max(a.win,b.win)?2:3,'win'],[2,4,'win'],[3,4,'win']]:[[0,2,'pending'],[0,3,'pending'],[1,2,'pending'],[1,3,'pending'],[2,4,'win'],[3,4,'win']];
+toilet._routes=[[0,2,'loss'],[1,2,'win'],[1,3,'loss'],[2,3,'loss']];
+for(const grid of [champ,toilet]){const observer=new ResizeObserver(drawPaths);observer.observe(grid);}
+requestAnimationFrame(drawPaths);
+root.querySelectorAll('[data-po-view]').forEach(btn=>btn.onclick=()=>{root.classList.toggle('po-bracket',btn.dataset.poView==='bracket');root.querySelectorAll('[data-po-view]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));requestAnimationFrame(drawPaths);});
 }
 fetch('./data/processed/2026.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(d=>{render(d);tab(d.sync.finalizedThroughWeek===14);}).catch(()=>{root.textContent='Unable to load playoff data. Please refresh.';});
 })();

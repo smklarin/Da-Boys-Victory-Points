@@ -9,15 +9,23 @@ if(root.hidden||!root.classList.contains('po-bracket'))return;
 for(const grid of root.querySelectorAll('.po-grid')){
 if(!grid._routes)continue;
 grid.querySelector('.po-paths')?.remove();
-const cards=[...grid.querySelectorAll('.po-match')], box=grid.getBoundingClientRect();
+const cards=[...grid.querySelectorAll('.po-match')];
+// Align later rounds using actual card centers, not fixed CSS offsets.
+const center=c=>c.getBoundingClientRect().top+c.getBoundingClientRect().height/2;
+const align=(c,y)=>{c.style.marginTop='0px';c.style.marginTop=Math.max(0,y-center(c))+'px';};
+if(grid.classList.contains('po-champ')){align(cards[2],center(cards[0]));align(cards[3],center(cards[1]));align(cards[4],(center(cards[2])+center(cards[3]))/2);}else{align(cards[2],(center(cards[0])+center(cards[1]))/2);align(cards[3],(center(cards[2])+center(cards[1]))/2);}
+const box=grid.getBoundingClientRect();
 if(!box.width)continue;
 const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','po-paths');svg.setAttribute('viewBox','0 0 '+box.width+' '+box.height);svg.setAttribute('aria-hidden','true');
 for(const [from,to,kind] of grid._routes){
 const a=cards[from].getBoundingClientRect(),b=cards[to].getBoundingClientRect();
-const x=a.right-box.left,y=a.top+a.height/2-box.top,X=b.left-box.left,Y=b.top+b.height/2-box.top;
+const targetRows=cards[to].querySelectorAll('.po-team');
+const slot=grid.classList.contains('po-toilet')?(from===0||from===2?0:1):(to===4?(from===2?0:1):1);
+const row=targetRows[slot].getBoundingClientRect();
+const x=a.right-box.left,y=a.top+a.height/2-box.top,X=b.left-box.left,Y=row.top+row.height/2-box.top;
 const path=document.createElementNS(svg.namespaceURI,'path');
 let route;
-if(grid.classList.contains('po-toilet')&&from===1&&to===3){const bottom=box.height-12;route='M '+x+' '+(y+14)+' H '+(x+18)+' V '+bottom+' H '+(X-18)+' V '+(Y+14)+' H '+X;}
+if(grid.classList.contains('po-toilet')&&from===1&&to===3){const bottom=Math.max(...cards.map(c=>c.getBoundingClientRect().bottom-box.top))+18;route='M '+x+' '+(y+14)+' H '+(x+18)+' V '+bottom+' H '+(X-18)+' V '+Y+' H '+X;}
 else {const mid=x+(X-x)*(kind==='loss'?0.65:0.35);route='M '+x+' '+y+' H '+mid+' V '+Y+' H '+X;}
 path.setAttribute('d',route);path.setAttribute('class','po-route '+kind);svg.append(path);
 }
@@ -51,7 +59,7 @@ champ._routes=both?[[0,a.win===Math.max(a.win,b.win)?2:3,'win'],[1,b.win===Math.
 toilet._routes=[[0,2,'loss'],[1,2,'win'],[1,3,'loss'],[2,3,'loss']];
 for(const grid of [champ,toilet]){const observer=new ResizeObserver(drawPaths);observer.observe(grid);}
 requestAnimationFrame(drawPaths);
-root.querySelectorAll('[data-po-view]').forEach(btn=>btn.onclick=()=>{root.classList.toggle('po-bracket',btn.dataset.poView==='bracket');root.querySelectorAll('[data-po-view]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));requestAnimationFrame(drawPaths);});
+root.querySelectorAll('[data-po-view]').forEach(btn=>btn.onclick=()=>{root.classList.toggle('po-bracket',btn.dataset.poView==='bracket');root.querySelectorAll('[data-po-view]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));if(btn.dataset.poView==='cards')root.querySelectorAll('.po-match').forEach(c=>c.style.marginTop='');requestAnimationFrame(drawPaths);});
 }
 fetch('./data/processed/2026.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(d=>{render(d);tab(d.sync.finalizedThroughWeek===14);}).catch(()=>{root.textContent='Unable to load playoff data. Please refresh.';});
 })();

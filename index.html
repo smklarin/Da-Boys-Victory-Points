@@ -63,6 +63,10 @@
 .po-route{fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
 .po-route.win{stroke:#52d6b8}.po-route.loss{stroke:#f87171}.po-route.pending{stroke:#8291a7;stroke-dasharray:5 5}
 @media(max-width:720px){.po-bracket .po-grid{min-width:1120px}}
+.po-bracket .po-round:nth-child(2) .po-match:first-of-type,.po-bracket .po-round:nth-child(3) .po-match:first-of-type{margin-top:0}
+.po-bracket .po-round{justify-content:flex-start;align-self:start}
+.po-bracket .po-match{flex-shrink:0}
+.po-bracket .po-grid{align-items:start}
 </style>
 </head>
 <body>
@@ -216,6 +220,6 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
   <script src="app.js"></script>
   <script src="chart-tweaks.js?v=1.2"></script>
-<script src="playoffs.js?v=3"></script>
+<script src="playoffs.js?v=4"></script>
 </body>
 </html>

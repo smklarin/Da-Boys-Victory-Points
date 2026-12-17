@@ -22,9 +22,11 @@ const name=s=>s?'#'+s+' '+esc(seeds[s].teamName):'TBD';
 const note=(s,txt)=>'<p class="po-note">'+txt+': '+name(s)+'</p>';
 const col=(w,html)=>'<div class="po-round"><h3>Week '+w+'</h3>'+html+'</div>';
 root.innerHTML='<div class="section-heading"><div><p class="eyebrow">POSTSEASON · 2026</p><h2>Playoffs</h2><p class="section-subtitle">Seeds locked by regular-season VP, then PF. Scores update on ESPN sync; advancement waits for completed weeks.</p></div></div>'+
-'<h2>🏆 Championship bracket</h2><div class="po-grid">'+col(15,a.html+b.html+note(1,'Bye')+note(2,'Bye'))+col(16,c.html+e.html)+col(17,f.html+note(f.win,'Champion'))+'</div>'+
-'<h2>🚽 Toilet Bowl bracket</h2><div class="po-grid">'+col(15,g.html+h.html+note(g.win,'Safe'))+col(16,i.html+note(i.win,'Safe')+note(h.lose,'Bye · advances to Toilet Bowl'))+col(17,j.html+note(j.win,'Safe')+note(j.lose,'Toilet Bowl loser'))+'</div>'+
+'<div class="po-view-toggle" role="group" aria-label="Playoff layout"><button type="button" data-po-view="bracket" aria-pressed="true">Bracket</button><button type="button" data-po-view="cards" aria-pressed="false">Stacked cards</button></div><h2>🏆 Championship bracket</h2><div class="po-scroll"><div class="po-grid po-champ">'+col(15,a.html+b.html+note(1,'Bye')+note(2,'Bye'))+col(16,c.html+e.html)+col(17,f.html+note(f.win,'Champion'))+'</div></div>'+
+'<h2>🚽 Toilet Bowl bracket</h2><div class="po-scroll"><div class="po-grid po-toilet">'+col(15,g.html+h.html+note(g.win,'Safe'))+col(16,i.html+note(i.win,'Safe')+note(h.lose,'Bye · advances to Toilet Bowl'))+col(17,j.html+note(j.win,'Safe')+note(j.lose,'Toilet Bowl loser'))+'</div></div>'+
 '<p class="section-subtitle">Green = matchup winner; red = matchup loser. Championship losers are eliminated. Toilet Bowl advancement follows the custom league rules, not ESPN bracket pairings. Exact ties remain pending.</p>';
+root.classList.add('po-bracket');
+root.querySelectorAll('[data-po-view]').forEach(btn=>btn.onclick=()=>{root.classList.toggle('po-bracket',btn.dataset.poView==='bracket');root.querySelectorAll('[data-po-view]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));});
 }
 fetch('./data/processed/2026.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(d=>{render(d);tab(d.sync.finalizedThroughWeek===14);}).catch(()=>{root.textContent='Unable to load playoff data. Please refresh.';});
 })();

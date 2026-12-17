@@ -25,6 +25,24 @@
   <link rel="stylesheet" href="styles.css" />
 <style>
 [hidden]{display:none!important}.season-tabs{display:flex;gap:8px;margin:16px 0}.season-tabs button{flex:1;padding:12px;border:1px solid #475569;border-radius:9px;background:#1b273b;color:#f4f7fb;font:inherit;cursor:pointer}.season-tabs button.active{background:#e9be64;color:#101827;font-weight:700}.po-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 28px}.po-round{min-width:0}.po-round h3{color:#e9be64;margin:10px 0}.po-match{padding:12px;margin-bottom:10px}.po-match small,.po-note{color:#9fb0c7;font-size:12px}.po-team{display:flex;align-items:center;gap:6px;padding:10px 0;border-bottom:1px solid #475569;font-size:13px}.po-team span{overflow-wrap:anywhere}.po-team strong{margin-left:auto;white-space:nowrap}.po-team img{width:24px;height:24px;object-fit:contain}.po-seed{color:#e9be64}.po-win{color:#52d6b8}.po-loss{color:#f87171}.po-note{padding:6px 0}@media(max-width:720px){.po-grid{grid-template-columns:1fr}.po-round{border-left:2px solid #475569;padding-left:10px}}
+
+.po-view-toggle{display:flex;gap:8px;margin:12px 0 24px}.po-view-toggle button{padding:9px 15px;border:1px solid #475569;border-radius:8px;background:#1b273b;color:#f4f7fb;font:inherit;cursor:pointer}.po-view-toggle button[aria-pressed=true]{background:#e9be64;color:#101827;font-weight:700}
+#playoffs:not(.po-bracket) .po-grid{grid-template-columns:1fr}
+.po-bracket .po-scroll{overflow-x:auto;padding-bottom:10px}
+.po-bracket .po-grid{min-width:790px;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;align-items:stretch}
+.po-bracket .po-round{border:0;padding:0;display:flex;flex-direction:column;position:relative}
+.po-bracket .po-round h3{text-align:center;margin-bottom:22px}
+.po-bracket .po-match{position:relative;margin:0 0 28px;min-height:126px}
+.po-bracket .po-round:nth-child(2) .po-match:first-of-type{margin-top:46px}
+.po-bracket .po-round:nth-child(3) .po-match:first-of-type{margin-top:122px}
+.po-bracket .po-champ .po-round:not(:last-child) .po-match:after,.po-bracket .po-toilet .po-round:nth-child(2) .po-match:after{content:"";position:absolute;left:100%;top:50%;width:36px;border-top:2px solid #64748b}
+.po-bracket .po-champ .po-round:nth-child(2) .po-match:after{border-color:#e9be64}
+.po-bracket .po-toilet .po-round:first-child .po-match:after{content:"";position:absolute;left:100%;top:50%;width:18px;border-top:2px solid #64748b}
+.po-bracket .po-toilet .po-round:first-child .po-match:first-of-type:after{border-color:#f87171;height:46px;border-right:2px solid #f87171}
+.po-bracket .po-toilet .po-round:first-child .po-match:nth-of-type(2):after{border-color:#52d6b8;height:46px;border-right:2px solid #52d6b8;top:auto;bottom:50%;border-top:0;border-bottom:2px solid #52d6b8}
+.po-bracket .po-toilet .po-round:nth-child(2) .po-match:after{border-color:#f87171;height:76px;border-right:2px solid #f87171}
+.po-bracket .po-note{margin:0 0 6px}
+@media(max-width:720px){.po-bracket .po-scroll{scrollbar-width:thin}.po-bracket .po-grid{min-width:780px}}
 </style>
 </head>
 <body>
@@ -178,6 +196,6 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
   <script src="app.js"></script>
   <script src="chart-tweaks.js?v=1.2"></script>
-<script src="playoffs.js?v=1"></script>
+<script src="playoffs.js?v=2"></script>
 </body>
 </html>

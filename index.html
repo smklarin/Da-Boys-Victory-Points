@@ -23,6 +23,9 @@
   <link rel="apple-touch-icon" href="assets/vp-icon.png" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link rel="stylesheet" href="styles.css" />
+<style>
+[hidden]{display:none!important}.season-tabs{display:flex;gap:8px;margin:16px 0}.season-tabs button{flex:1;padding:12px;border:1px solid #475569;border-radius:9px;background:#1b273b;color:#f4f7fb;font:inherit;cursor:pointer}.season-tabs button.active{background:#e9be64;color:#101827;font-weight:700}.po-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 28px}.po-round{min-width:0}.po-round h3{color:#e9be64;margin:10px 0}.po-match{padding:12px;margin-bottom:10px}.po-match small,.po-note{color:#9fb0c7;font-size:12px}.po-team{display:flex;align-items:center;gap:6px;padding:10px 0;border-bottom:1px solid #475569;font-size:13px}.po-team span{overflow-wrap:anywhere}.po-team strong{margin-left:auto;white-space:nowrap}.po-team img{width:24px;height:24px;object-fit:contain}.po-seed{color:#e9be64}.po-win{color:#52d6b8}.po-loss{color:#f87171}.po-note{padding:6px 0}@media(max-width:720px){.po-grid{grid-template-columns:1fr}.po-round{border-left:2px solid #475569;padding-left:10px}}
+</style>
 </head>
 <body>
   <div class="app-shell">
@@ -40,14 +43,15 @@
       </div>
     </header>
 
-    <nav class="top-nav" aria-label="Dashboard sections">
+    <div class="season-tabs" role="tablist" aria-label="Season phase"><button class="active" role="tab" aria-selected="true" data-season-tab="regular">Regular Season</button><button role="tab" aria-selected="false" data-season-tab="playoffs">Playoffs</button></div>
+    <nav id="regularNav" class="top-nav" aria-label="Dashboard sections">
       <button class="nav-link active" data-target="overview">Overview</button>
       <button class="nav-link" data-target="weekly">Weekly</button>
       <button class="nav-link" data-target="trends">Trends</button>
       <button class="nav-link" data-target="teams">Teams</button>
     </nav>
 
-    <main>
+    <main id="regular">
       <section id="overview" class="section-block hero-section">
         <div class="section-heading hero-heading">
           <div>
@@ -70,7 +74,7 @@
               <p class="eyebrow">CURRENT TABLE</p>
               <h3>Victory Points Standings</h3>
             </div>
-            <span class="microcopy">VP is primary · PF shown for context</span>
+            <span class="microcopy">VP first · PF tiebreaker</span>
           </div>
           <div class="table-scroll">
             <table class="standings-table">
@@ -161,6 +165,7 @@
         <div class="team-grid" id="teamGrid"></div>
       </section>
     </main>
+    <section id="playoffs" hidden aria-label="Playoffs">Loading playoff data…</section>
 
     <footer class="site-footer">
       <span>Da Boys Victory Points</span>
@@ -173,5 +178,6 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
   <script src="app.js"></script>
   <script src="chart-tweaks.js?v=1.2"></script>
+<script src="playoffs.js?v=1"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
     "leagueId": 1289630,
     "season": 2026,
     "teamCount": 10,
-    "regularSeasonWeeks": 15
+    "regularSeasonWeeks": 14
   },
   "rules": {
     "matchupWinVP": 2,
@@ -16,13 +16,59 @@
     "weeklyMinimumVP": 0
   },
   "sync": {
-    "syncedAt": "2026-12-16T06:49:08.998807Z",
+    "syncedAt": "2026-12-17T05:38:48.167021Z",
     "espnCurrentMatchupPeriod": 15,
     "espnLatestScoringPeriod": 15,
     "finalizedThroughWeek": 14,
-    "nextUnfinalizedWeek": 15
+    "nextUnfinalizedWeek": null
   },
-  "standingsNote": "VP rank uses Victory Points only. Points For is used only as a deterministic display order when VP totals are tied; no official standings tiebreaker has been encoded yet.",
+  "standingsNote": "Victory Points first; total regular-season Points For is the official tiebreaker.",
+  "playoffScores": {
+    "15": [
+      {
+        "teamId": 4,
+        "points": 0.0
+      },
+      {
+        "teamId": 9,
+        "points": 0.0
+      },
+      {
+        "teamId": 1,
+        "points": 0.0
+      },
+      {
+        "teamId": 2,
+        "points": 0.0
+      },
+      {
+        "teamId": 5,
+        "points": 0.0
+      },
+      {
+        "teamId": 11,
+        "points": 0.0
+      },
+      {
+        "teamId": 10,
+        "points": 0.0
+      },
+      {
+        "teamId": 6,
+        "points": 0.0
+      },
+      {
+        "teamId": 3,
+        "points": 0.0
+      },
+      {
+        "teamId": 8,
+        "points": 0.0
+      }
+    ],
+    "16": [],
+    "17": []
+  },
   "standings": [
     {
       "teamId": 4,
@@ -30,7 +76,7 @@
       "abbrev": "BtB",
       "logo": "./assets/team-logos/team-4.jpg",
       "vpRank": 1,
-      "vpRankChange": 0,
+      "vpRankChange": null,
       "totalVP": 42,
       "record": "10-4",
       "wins": 10,
@@ -155,7 +201,7 @@
       "abbrev": "Tito",
       "logo": "./assets/team-logos/team-11.jpg",
       "vpRank": 2,
-      "vpRankChange": 0,
+      "vpRankChange": null,
       "totalVP": 32,
       "record": "8-6",
       "wins": 8,
@@ -280,7 +326,7 @@
       "abbrev": "JRO",
       "logo": "./assets/team-logos/team-5.jpg",
       "vpRank": 3,
-      "vpRankChange": 0,
+      "vpRankChange": null,
       "totalVP": 30,
       "record": "8-6",
       "wins": 8,
@@ -405,7 +451,7 @@
       "abbrev": "BUNB",
       "logo": "./assets/team-logos/team-9.jpg",
       "vpRank": 4,
-      "vpRankChange": 2,
+      "vpRankChange": null,
       "totalVP": 29,
       "record": "7-7",
       "wins": 7,
@@ -530,7 +576,7 @@
       "abbrev": "TMCM",
       "logo": "./assets/team-logos/team-1.jpg",
       "vpRank": 5,
-      "vpRankChange": -1,
+      "vpRankChange": null,
       "totalVP": 28,
       "record": "7-7",
       "wins": 7,
@@ -655,7 +701,7 @@
       "abbrev": "TTT",
       "logo": "./assets/team-logos/team-2.jpg",
       "vpRank": 6,
-      "vpRankChange": -2,
+      "vpRankChange": null,
       "totalVP": 26,
       "record": "6-8",
       "wins": 6,
@@ -780,7 +826,7 @@
       "abbrev": "REGS",
       "logo": "./assets/team-logos/team-6.svg",
       "vpRank": 7,
-      "vpRankChange": 0,
+      "vpRankChange": null,
       "totalVP": 24,
       "record": "8-6",
       "wins": 8,
@@ -905,7 +951,7 @@
       "abbrev": "JKol",
       "logo": "./assets/team-logos/team-10.jpg",
       "vpRank": 8,
-      "vpRankChange": -1,
+      "vpRankChange": null,
       "totalVP": 20,
       "record": "7-7",
       "wins": 7,
@@ -1030,7 +1076,7 @@
       "abbrev": "RonB",
       "logo": "./assets/team-logos/team-3.jpg",
       "vpRank": 9,
-      "vpRankChange": 0,
+      "vpRankChange": null,
       "totalVP": 18,
       "record": "4-10",
       "wins": 4,
@@ -1155,7 +1201,7 @@
       "abbrev": "NIX",
       "logo": "./assets/team-logos/team-8.jpg",
       "vpRank": 10,
-      "vpRankChange": 0,
+      "vpRankChange": null,
       "totalVP": 17,
       "record": "5-9",
       "wins": 5,

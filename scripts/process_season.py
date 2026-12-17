@@ -67,7 +67,7 @@ def regular_season_weeks(data: dict) -> list[int]:
             if isinstance(m, dict) and isinstance(m.get("matchupPeriodId"), int)
         }
     )
-    return weeks
+    return [week for week in weeks if 1 <= week <= 14]
 
 
 def contiguous_finalized_weeks(data: dict) -> list[int]:
@@ -272,10 +272,12 @@ def build_season(data: dict) -> dict:
             }
         )
 
-    # VP is the only official primary ordering currently encoded. Points For is
-    # used only to make tied rows deterministic until the league's standings
-    # tiebreak policy is specified.
+    # Official ordering: VP, then Points For.
     standings.sort(key=lambda row: (-row["totalVP"], -row["pointsFor"], row["teamId"]))
+
+    for position, row in enumerate(standings, 1):
+        row["vpRank"] = position
+        row["vpRankChange"] = None
 
     status = data.get("status") or {}
     next_week = finalized_weeks[-1] + 1
@@ -307,10 +309,17 @@ def build_season(data: dict) -> dict:
             "nextUnfinalizedWeek": next_week,
         },
         "standingsNote": (
-            "VP rank uses Victory Points only. Points For is used only as a deterministic "
-            "display order when VP totals are tied; no official standings tiebreaker has "
-            "been encoded yet."
+            "Victory Points first; total regular-season Points For is the official tiebreaker."
         ),
+        "playoffScores": {
+            str(week): [
+                {"teamId": side["teamId"], "points": side["totalPoints"]}
+                for matchup in (data.get("schedule") or [])
+                if matchup.get("matchupPeriodId") == week
+                for side in (matchup.get("home") or {}, matchup.get("away") or {})
+                if isinstance(side.get("teamId"), int) and isinstance(side.get("totalPoints"), (int, float))
+            ] for week in (15, 16, 17)
+        },
         "standings": standings,
         "weeks": weeks,
     }

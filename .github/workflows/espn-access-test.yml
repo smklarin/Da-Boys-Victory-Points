@@ -1,5 +1,5 @@
 name: ESPN Data Pipeline
-# Manual Week 15 playoff score refresh requested December 18, 2026; Tuesday schedule retained.
+# Manual Week 15 playoff score refresh requested December 18, 2026; Hourly postseason schedule enabled.
 
 on:
   push:
@@ -10,6 +10,8 @@ on:
       - 'scripts/process_season.py'
       - 'scripts/cache_team_logos.py'
   schedule:
+    # Hourly postseason refresh, offset from the top of the hour.
+    - cron: '13 * * * *'
     # Multiple Tuesday retry slots during the 7 AM Central hour.
     # 12 UTC is 7 AM CDT; 13 UTC is 7 AM CST.
     - cron: '7 12 * * 2'
@@ -45,6 +47,16 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" != "schedule" ]; then
             echo "run_pipeline=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if [ "${{ github.event.schedule }}" = "13 * * * *" ]; then
+            TODAY="$(TZ=America/Chicago date +%Y%m%d)"
+            if [ "$TODAY" -ge 20261218 ] && [ "$TODAY" -le 20270105 ]; then
+              echo "run_pipeline=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "run_pipeline=false" >> "$GITHUB_OUTPUT"
+            fi
             exit 0
           fi
 

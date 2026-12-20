@@ -141,6 +141,19 @@ def sanitized_week_snapshot(data: dict, week: int) -> dict:
     }
 
 
+def playoff_points(side: dict, week: int, current: int | None):
+    # ESPN's live scoreboard may leave totalPoints at zero until finalization.
+    if week == current:
+        by_period = side.get("pointsByScoringPeriod") or {}
+        live = by_period.get(str(week), by_period.get(week))
+        if isinstance(live, (int, float)):
+            return live
+        live = side.get("totalPointsLive")
+        if isinstance(live, (int, float)):
+            return live
+    return side.get("totalPoints")
+
+
 def build_season(data: dict) -> dict:
     teams = data.get("teams") or []
     team_by_id = {
@@ -313,11 +326,11 @@ def build_season(data: dict) -> dict:
         ),
         "playoffScores": {
             str(week): [
-                {"teamId": side["teamId"], "points": side["totalPoints"]}
+                {"teamId": side["teamId"], "points": playoff_points(side, week, status.get("currentMatchupPeriod"))}
                 for matchup in (data.get("schedule") or [])
                 if matchup.get("matchupPeriodId") == week
                 for side in (matchup.get("home") or {}, matchup.get("away") or {})
-                if isinstance(side.get("teamId"), int) and isinstance(side.get("totalPoints"), (int, float))
+                if isinstance(side.get("teamId"), int) and isinstance(playoff_points(side, week, status.get("currentMatchupPeriod")), (int, float))
             ] for week in (15, 16, 17)
         },
         "standings": standings,

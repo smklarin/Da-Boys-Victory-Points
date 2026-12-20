@@ -1,5 +1,5 @@
 name: ESPN Data Pipeline
-# Manual Week 15 playoff score refresh requested December 18, 2026; Hourly postseason schedule enabled.
+# Manual Week 15 refresh requested December 19, 2026; hourly postseason schedule retained.
 
 on:
   push:

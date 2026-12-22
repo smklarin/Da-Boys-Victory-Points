@@ -16,9 +16,9 @@
     "weeklyMinimumVP": 0
   },
   "sync": {
-    "syncedAt": "2026-12-22T07:29:42.827162Z",
-    "espnCurrentMatchupPeriod": 15,
-    "espnLatestScoringPeriod": 15,
+    "syncedAt": "2026-12-22T15:43:50.848085Z",
+    "espnCurrentMatchupPeriod": 16,
+    "espnLatestScoringPeriod": 16,
     "finalizedThroughWeek": 14,
     "nextUnfinalizedWeek": null
   },
@@ -66,7 +66,48 @@
         "points": 161.08
       }
     ],
-    "16": [],
+    "16": [
+      {
+        "teamId": 4,
+        "points": 0.0
+      },
+      {
+        "teamId": 9,
+        "points": 0.0
+      },
+      {
+        "teamId": 5,
+        "points": 0.0
+      },
+      {
+        "teamId": 11,
+        "points": 0.0
+      },
+      {
+        "teamId": 1,
+        "points": 0.0
+      },
+      {
+        "teamId": 2,
+        "points": 0.0
+      },
+      {
+        "teamId": 6,
+        "points": 0.0
+      },
+      {
+        "teamId": 8,
+        "points": 0.0
+      },
+      {
+        "teamId": 10,
+        "points": 0.0
+      },
+      {
+        "teamId": 3,
+        "points": 0.0
+      }
+    ],
     "17": []
   },
   "standings": [

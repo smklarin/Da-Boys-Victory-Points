@@ -1,5 +1,5 @@
 name: ESPN Data Pipeline
-# Manual Week 15 refresh requested December 19, 2026; hourly postseason schedule retained.
+# Manual Week 15 final results and Week 16 bracket refresh December 22, 2026; hourly postseason schedule retained.
 
 on:
   push:
